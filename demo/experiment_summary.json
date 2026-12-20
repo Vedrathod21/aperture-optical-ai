@@ -1,0 +1,12 @@
+{
+  "project": "Aperture",
+  "mode": "simulation",
+  "n_samples": 600,
+  "epochs": 50,
+  "mask_type": "random_binary",
+  "mask_sparsity": 0.4477040767669678,
+  "train_accuracy": 0.7479166666666667,
+  "test_accuracy": 0.6666666666666666,
+  "measurement_dim": 784,
+  "status": "VERIFIED"
+}
