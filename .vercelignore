@@ -1,0 +1,4 @@
+.aistudio
+.git
+*.log
+node_modules

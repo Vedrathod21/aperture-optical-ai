@@ -43,27 +43,27 @@ export function MatrixCanvas({
       let b = 0;
 
       if (colormap === "signed") {
-        const v = raw / maxAbs; // [-1, 1]
+        const v = raw / maxAbs;
         if (v >= 0) {
-          r = Math.round(15 + v * 41);
-          g = Math.round(23 + v * 166);
-          b = Math.round(42 + v * 206);
+          r = Math.round(10 + v * 6);
+          g = Math.round(16 + v * 166);
+          b = Math.round(28 + v * 184);
         } else {
           const nv = -v;
-          r = Math.round(15 + nv * 225);
-          g = Math.round(23 + nv * 110);
-          b = Math.round(42 + nv * 30);
+          r = Math.round(10 + nv * 235);
+          g = Math.round(16 + nv * 142);
+          b = Math.round(28 - nv * 17);
         }
       } else {
         const v = Math.max(0, Math.min(1, (raw - min) / range));
         if (colormap === "cyan") {
-          r = Math.round(8 + v * 48);
-          g = Math.round(18 + v * 205);
-          b = Math.round(32 + v * 218);
+          r = Math.round(7 + v * 10);
+          g = Math.round(14 + v * 182);
+          b = Math.round(24 + v * 198);
         } else if (colormap === "amber") {
-          r = Math.round(14 + v * 235);
-          g = Math.round(18 + v * 168);
-          b = Math.round(28 + v * 40);
+          r = Math.round(11 + v * 234);
+          g = Math.round(14 + v * 144);
+          b = Math.round(22 - v * 11);
         } else {
           const c = Math.round(v * 255);
           r = c;
@@ -88,7 +88,7 @@ export function MatrixCanvas({
       height={size}
       aria-label={label ?? "28x28 optical matrix"}
       style={{ width, height, imageRendering: "pixelated" }}
-      className="rounded border border-slate-700 bg-slate-900 block"
+      className="border border-slate-700 bg-[#07090E] block shrink-0"
     />
   );
 }

@@ -1,1 +1,196 @@
 @import "tailwindcss";
+
+:root {
+  /* Core */
+  --cd-black: #030509;
+  --cd-midnight: #080f1d;
+  --cd-surface: #101827;
+
+  /* Typography */
+  --cd-ivory: #f4f3ef;
+  --cd-muted: #929cab;
+  --cd-silver: #d9e0e8;
+
+  /* Accents */
+  --cd-platinum: #aab7c8;
+  --cd-gold: #c8a96b;
+  --cd-blue: #315d91;
+  --cd-violet: #6550a0;
+
+  /* Borders */
+  --cd-border: #252f3d;
+
+  /* Fonts */
+  --cd-heading: "Cormorant Garamond", Georgia, serif;
+  --cd-display: "Instrument Serif", Georgia, serif;
+  --cd-body: "Manrope", system-ui, -apple-system, sans-serif;
+  --cd-nav: "Space Grotesk", system-ui, sans-serif;
+  --cd-label: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout */
+  --cd-radius: 14px;
+  --cd-section-space: 120px;
+  --cd-container: 1440px;
+
+  /* Effects */
+  --cd-transition: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  --cd-shadow: 0 20px 60px #00000055;
+}
+
+@theme {
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-nav: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  background-color: var(--cd-black);
+  color: var(--cd-ivory);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--cd-body);
+  background: radial-gradient(circle at 50% 0%, #0b162a 0%, #030509 55%);
+  background-color: var(--cd-black);
+  color: var(--cd-ivory);
+  letter-spacing: 0.01em;
+}
+
+.cd-heading {
+  font-family: var(--cd-heading);
+  text-wrap: balance;
+}
+
+.cd-display {
+  font-family: var(--cd-display);
+  text-wrap: balance;
+}
+
+.cd-nav {
+  font-family: var(--cd-nav);
+}
+
+.cd-label {
+  font-family: var(--cd-label);
+}
+
+.cd-glass {
+  background: linear-gradient(180deg, rgba(16, 24, 39, 0.78) 0%, rgba(8, 15, 29, 0.88) 100%);
+  border: 1px solid rgba(170, 183, 200, 0.18);
+  border-radius: var(--cd-radius);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(14px);
+}
+
+.cd-btn-metallic {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(200, 169, 107, 0.58);
+  background: linear-gradient(135deg, rgba(200, 169, 107, 0.16) 0%, rgba(8, 15, 29, 0.85) 100%);
+  color: var(--cd-ivory);
+  border-radius: 10px;
+  transition: transform 200ms ease, border-color 200ms ease, background 200ms ease;
+}
+
+.cd-btn-metallic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(244, 243, 239, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-110%);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cd-btn-metallic:hover::after {
+  transform: translateX(110%);
+}
+
+.cd-btn-metallic:hover {
+  border-color: var(--cd-gold);
+}
+
+.cd-nav-link {
+  position: relative;
+}
+
+.cd-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cd-platinum), transparent);
+  transform: scaleX(0);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cd-nav-link:hover::after,
+.cd-nav-link-active::after {
+  transform: scaleX(1);
+}
+
+.cd-nav-link-active::after {
+  background: linear-gradient(90deg, rgba(200, 169, 107, 0.35), var(--cd-gold), rgba(200, 169, 107, 0.35));
+}
+
+@keyframes cd-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cd-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cd-reveal {
+  animation: cd-fade-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cd-orbit-slow {
+  transform-origin: center;
+  animation: cd-orbit 48s linear infinite;
+}
+
+input[type="range"] {
+  accent-color: #c8a96b;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 1.5px solid var(--cd-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cd-reveal,
+  .cd-orbit-slow,
+  .cd-btn-metallic::after,
+  .cd-nav-link::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
