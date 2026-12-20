@@ -1,0 +1,5 @@
+{
+  "name": "Aperture — Optical AI Simulator",
+  "description": "Lensless coded-aperture optical encoder simulation and linear classifier benchmark demonstrating camera sensors as an AI compute substrate.",
+  "requestFramePermissions": []
+}
